@@ -1,0 +1,252 @@
+/* SetupScreen.css */
+
+.setup-screen {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg);
+  padding: 2rem;
+  position: relative;
+  overflow: hidden;
+}
+
+/* ─── Background decorative cards ─────────────────────────── */
+.bg-cards { position: absolute; inset: 0; pointer-events: none; }
+
+.bg-card {
+  position: absolute;
+  width: 70px;
+  height: 96px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 2rem;
+  color: var(--accent);
+  opacity: 0.08;
+  animation: floatCard 8s ease-in-out infinite;
+}
+
+.bg-card--0 { top: 10%;  left: 5%;   transform: rotate(-15deg); animation-delay: 0s;   }
+.bg-card--1 { top: 60%;  left: 8%;   transform: rotate(10deg);  animation-delay: 1.5s; }
+.bg-card--2 { top: 20%;  right: 6%;  transform: rotate(20deg);  animation-delay: 0.8s; }
+.bg-card--3 { top: 70%;  right: 5%;  transform: rotate(-8deg);  animation-delay: 2.2s; }
+.bg-card--4 { top: 45%;  right: 18%; transform: rotate(5deg);   animation-delay: 3s;   }
+
+@keyframes floatCard {
+  0%, 100% { transform-origin: center; translate: 0 0; }
+  50%       { translate: 0 -12px; }
+}
+
+/* ─── Card ─────────────────────────────────────────────────── */
+.setup-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 2.5rem 2rem 2rem;
+  width: 100%;
+  max-width: 440px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+  position: relative;
+  z-index: 1;
+}
+
+/* ─── Header ────────────────────────────────────────────────── */
+.setup-header { text-align: center; margin-bottom: 2rem; }
+
+.setup-logo { font-size: 2.8rem; margin-bottom: 0.3rem; }
+
+.setup-title {
+  font-family: var(--font-display);
+  font-size: 3.2rem;
+  font-weight: 900;
+  color: var(--accent);
+  letter-spacing: 0.18em;
+  margin: 0;
+  line-height: 1;
+}
+
+.setup-subtitle {
+  color: var(--text-muted);
+  font-size: 0.82rem;
+  margin-top: 0.4rem;
+  letter-spacing: 0.04em;
+}
+
+/* ─── Players section ───────────────────────────────────────── */
+.setup-section-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--text-muted);
+  font-weight: 700;
+  margin-bottom: 0.8rem;
+}
+
+.player-count {
+  background: var(--accent-dim);
+  color: var(--accent);
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.7rem;
+}
+
+.setup-players { margin-bottom: 1.2rem; }
+
+.player-row {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 0.55rem;
+}
+
+.player-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  background: var(--input-bg);
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  font-weight: 700;
+  flex-shrink: 0;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.player-avatar--filled {
+  background: var(--accent-dim);
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.player-input {
+  flex: 1;
+  background: var(--input-bg);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 0.6rem 0.9rem;
+  font-size: 0.93rem;
+  color: var(--text);
+  font-family: var(--font-body);
+  transition: border-color 0.2s;
+  outline: none;
+}
+
+.player-input:focus   { border-color: var(--accent); }
+.player-input.input-error { border-color: var(--danger); }
+
+.remove-btn {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-size: 0.75rem;
+  padding: 0.3rem 0.4rem;
+  border-radius: 5px;
+  transition: color 0.2s;
+  flex-shrink: 0;
+}
+.remove-btn:hover { color: var(--danger); }
+
+.add-player-btn {
+  width: 100%;
+  background: none;
+  border: 1px dashed var(--border);
+  border-radius: 9px;
+  padding: 0.5rem;
+  color: var(--text-muted);
+  font-size: 0.83rem;
+  cursor: pointer;
+  margin-top: 0.2rem;
+  transition: border-color 0.2s, color 0.2s;
+  font-family: var(--font-body);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+}
+.add-player-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+.add-icon { font-size: 1rem; line-height: 1; }
+
+/* ─── Validation ────────────────────────────────────────────── */
+.validation-msg, .error-msg {
+  font-size: 0.8rem;
+  text-align: center;
+  margin-bottom: 0.8rem;
+  color: var(--danger);
+}
+
+.error-msg {
+  background: rgba(239, 68, 68, 0.08);
+  border: 1px solid rgba(239, 68, 68, 0.25);
+  border-radius: 7px;
+  padding: 0.5rem 0.8rem;
+}
+
+/* ─── Start button ──────────────────────────────────────────── */
+.start-btn {
+  width: 100%;
+  padding: 0.9rem;
+  border-radius: 11px;
+  border: none;
+  background: var(--surface-2);
+  color: var(--text-muted);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  cursor: not-allowed;
+  font-family: var(--font-body);
+  transition: background 0.2s, filter 0.15s, transform 0.1s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 50px;
+  margin-bottom: 1rem;
+}
+
+.start-btn--active {
+  background: var(--accent);
+  color: #000;
+  cursor: pointer;
+}
+.start-btn--active:hover  { filter: brightness(1.08); transform: translateY(-1px); }
+.start-btn--active:active { transform: translateY(0); }
+
+.start-icon { font-size: 0.85rem; }
+
+/* ─── Rules footer ──────────────────────────────────────────── */
+.setup-rules {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--text-muted);
+  font-size: 0.73rem;
+  flex-wrap: wrap;
+}
+
+.dot { opacity: 0.4; }
+
+/* ─── Spinner ────────────────────────────────────────────────── */
+.spinner {
+  width: 18px; height: 18px;
+  border: 2px solid rgba(0, 0, 0, 0.25);
+  border-top-color: #000;
+  border-radius: 50%;
+  animation: spin 0.6s linear infinite;
+  display: inline-block;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }

@@ -1,0 +1,42 @@
+/* index.css — design tokens y estilos base */
+
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Bowlby+One+SC&family=DM+Sans:wght@400;600;700&display=swap');
+
+:root {
+  --font-display: 'Bebas Neue', sans-serif;
+  --font-body:    'DM Sans', sans-serif;
+  --font-card:    'Bowlby One SC', 'Luckiest Guy', cursive;
+
+  /* Flip 7 card palette */
+  --card-bg:         #F5E9C9;
+  --card-border:     #8D7453;
+  --card-stroke:     #4A4A4A;
+  --card-power-bg:   #F7A931;
+  --card-power-text: #D45A8C;
+
+  --bg:          #0d0d0f;
+  --surface:     #161619;
+  --surface-2:   #1e1e22;
+  --border:      #2a2a30;
+  --input-bg:    #111114;
+
+  --text:        #f0f0f2;
+  --text-muted:  #6b6b7a;
+
+  --accent:      #f5c542;
+  --accent-dim:  rgba(245, 197, 66, 0.12);
+
+  --danger:      #ef4444;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+}
+
+#root { min-height: 100vh; }
